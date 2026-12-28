@@ -600,6 +600,79 @@
       transform: scale(1.06);
     }
 
+    /* Goblet of Fire Aura & Champion Slip */
+    .goblet-stage {
+      position: relative;
+    }
+
+    .goblet-aura {
+      position: absolute;
+      inset: -18px;
+      border-radius: 34px;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse at 50% 24%,
+        rgba(56, 189, 248, 0.42) 0%,
+        rgba(37, 99, 235, 0.22) 40%,
+        rgba(212, 163, 83, 0.14) 72%,
+        transparent 100%
+      );
+      filter: blur(20px);
+      transition: background 0.85s ease, opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .goblet-stage.champion-chosen .goblet-aura {
+      background: radial-gradient(
+        ellipse at 50% 24%,
+        rgba(249, 115, 22, 0.56) 0%,
+        rgba(220, 38, 38, 0.36) 44%,
+        rgba(245, 210, 128, 0.28) 76%,
+        transparent 100%
+      );
+    }
+
+    .goblet-frame {
+      box-shadow:
+        0 30px 72px rgba(0, 0, 0, 0.78),
+        0 0 54px rgba(56, 189, 248, 0.34),
+        inset 0 1px 2px rgba(255, 250, 232, 0.82);
+    }
+
+    .goblet-stage.champion-chosen .goblet-frame {
+      box-shadow:
+        0 32px 78px rgba(0, 0, 0, 0.82),
+        0 0 68px rgba(245, 158, 11, 0.55),
+        0 0 110px rgba(220, 38, 38, 0.35),
+        inset 0 1px 2px rgba(255, 250, 232, 0.9);
+    }
+
+    @keyframes gobletPulse {
+      0%, 100% { opacity: 0.78; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body:not(.magic-paused) .goblet-aura {
+        animation: gobletPulse 4.6s ease-in-out infinite;
+      }
+    }
+
+    .champion-slip {
+      background-color: #f3e4bf;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(120, 53, 15, 0.32), transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(120, 53, 15, 0.28), transparent 28%),
+        radial-gradient(circle at 0% 100%, rgba(120, 53, 15, 0.32), transparent 28%),
+        radial-gradient(circle at 100% 100%, rgba(120, 53, 15, 0.3), transparent 28%),
+        linear-gradient(135deg, rgba(255, 249, 232, 0.92), rgba(224, 198, 144, 0.85));
+      color: #24140a;
+      border: 2px solid rgba(146, 64, 14, 0.62);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.52),
+        0 0 32px rgba(245, 158, 11, 0.32),
+        inset 0 0 28px rgba(146, 64, 14, 0.26);
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #0d0705; }
@@ -636,10 +709,11 @@
       </a>
 
       <!-- Desktop Anchor Navigation -->
-      <nav aria-label="Разделы страницы" class="hidden md:flex items-center gap-5 text-xs uppercase tracking-[0.16em] font-medium opacity-85">
-        <a href="#award" class="hover:text-antiqueGold lumos-gold transition-colors">Награда</a>
+      <nav aria-label="Разделы страницы" class="hidden md:flex items-center gap-4 lg:gap-5 text-xs uppercase tracking-[0.15em] font-medium opacity-85">
+        <a href="#award" class="hover:text-antiqueGold lumos-gold transition-colors">Орден</a>
+        <a href="#goblet" class="hover:text-antiqueGold lumos-gold transition-colors">Кубок Огня</a>
         <a href="#gallery" class="hover:text-antiqueGold lumos-gold transition-colors">Портреты</a>
-        <a href="#house-points" class="hover:text-antiqueGold lumos-gold transition-colors">Кубок</a>
+        <a href="#house-points" class="hover:text-antiqueGold lumos-gold transition-colors">Очки</a>
         <a href="#letter" class="hover:text-antiqueGold lumos-gold transition-colors">Свиток</a>
         <a href="#projects" class="hover:text-antiqueGold lumos-gold transition-colors">Проекты</a>
         <a href="#ticket" class="hover:text-antiqueGold lumos-gold transition-colors">Билет</a>
@@ -820,19 +894,19 @@
 
         <!-- Quick Hero Actions -->
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-5">
+          <a
+            href="#goblet"
+            class="px-6 py-3 rounded-full text-sm font-semibold text-studyDark bg-gradient-to-r from-goldDeep via-amberCandle to-antiqueGold shadow-[0_0_26px_rgba(212,163,83,0.45)] hover:scale-105 active:scale-95 transition-all"
+          >
+            🔥 Именная награда — Кубок Огня ↓
+          </a>
           <button
             id="openFullGalleryBtn"
             type="button"
-            class="px-6 py-3 rounded-full text-sm font-semibold text-studyDark bg-gradient-to-r from-goldDeep via-amberCandle to-antiqueGold shadow-[0_0_24px_rgba(212,163,83,0.4)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            class="px-6 py-3 rounded-full text-sm font-semibold border border-amberCandle/60 bg-studyWarm/60 text-antiqueGold lumos-gold hover:bg-gryffindor/70 hover:text-goldPale hover:scale-105 active:scale-95 transition-all cursor-pointer"
           >
-            🖼️ Открыть всю галерею (4 фото)
+            🖼️ Открыть всю галерею (5 фото)
           </button>
-          <a
-            href="#gallery"
-            class="px-6 py-3 rounded-full text-sm font-semibold border border-amberCandle/60 bg-studyWarm/60 text-antiqueGold lumos-gold hover:bg-gryffindor/70 hover:text-goldPale hover:scale-105 transition-all"
-          >
-            ✨ Зал Живых Портретов ↓
-          </a>
         </div>
 
         <p class="text-sm sm:text-base opacity-80 lumos-muted max-w-xl mx-auto">
@@ -844,12 +918,158 @@
     <!-- Filigree Section Divider -->
     <div class="filigree-divider px-6" aria-hidden="true">
       <span class="filigree-line"></span>
+      <span class="text-amberCandle text-base">✦ 🔥 ✦</span>
+      <span class="filigree-line"></span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. GOBLET OF FIRE — CUSTOM EMAN 1995 CRYSTAL AWARD        -->
+    <!-- ========================================================= -->
+    <section id="goblet" class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="text-center mb-12">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-amberCandle lumos-gold mb-2 font-semibold">
+          Высшая именная статуэтка • EMAN 1995
+        </p>
+        <h2 class="font-display regal-title text-3xl sm:text-5xl font-bold mb-3">
+          Кубок Огня • Награда Чемпиона
+        </h2>
+        <p class="font-serif italic text-xl sm:text-2xl opacity-85 lumos-muted max-w-2xl mx-auto">
+          Фирменная хрустальная статуэтка EMAN на чёрном мраморе, перерождённая в легендарный Кубок Огня специально для Лейлы.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left: Enchanted Goblet of Fire Trophy Photo -->
+        <div class="lg:col-span-6 tilt-wrap">
+          <div id="gobletStage" class="goblet-stage max-w-md mx-auto">
+            <div class="goblet-aura" aria-hidden="true"></div>
+            <div
+              data-tilt-card
+              data-gallery-index="1"
+              role="button"
+              tabindex="0"
+              aria-label="Открыть именную награду Лейлы в стиле Кубка Огня на весь экран"
+              class="ornate-frame goblet-frame w-full cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-antiqueGold"
+            >
+              <!-- Corner Filigree -->
+              <svg class="corner-filigree corner-tl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M4 36V12C4 7.58 7.58 4 12 4H36" stroke="currentColor" stroke-width="2" />
+                <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+              </svg>
+              <svg class="corner-filigree corner-tr" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M4 36V12C4 7.58 7.58 4 12 4H36" stroke="currentColor" stroke-width="2" />
+                <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+              </svg>
+              <svg class="corner-filigree corner-bl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M4 36V12C4 7.58 7.58 4 12 4H36" stroke="currentColor" stroke-width="2" />
+                <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+              </svg>
+              <svg class="corner-filigree corner-br" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M4 36V12C4 7.58 7.58 4 12 4H36" stroke="currentColor" stroke-width="2" />
+                <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+              </svg>
+
+              <div class="ornate-frame-inner">
+                <div
+                  class="absolute top-3.5 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full border border-sky-300/65 text-sky-100 text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase whitespace-nowrap shadow-xl backdrop-blur-sm"
+                  style="background-color: rgba(12, 34, 58, 0.88);"
+                  id="gobletBadge"
+                >
+                  ✦ Кубок Огня • EMAN 1995 ✦
+                </div>
+
+                <img
+                  src="goblet-award.jpg"
+                  alt="Именная хрустальная награда EMAN 1995 в стиле Кубка Огня для Лейлы Ахмедовой — Мастер Визуальной Магии"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-auto block select-none living-photo"
+                />
+                <div class="frame-glare"></div>
+
+                <div class="absolute bottom-3.5 right-3.5 z-10 px-3.5 py-1.5 rounded-full bg-studyDark/85 border border-amberCandle/65 text-antiqueGold text-xs font-medium backdrop-blur-sm pointer-events-none">
+                  🔍 Рассмотреть награду
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Trophy Inscription Details & Interactive Awakening -->
+        <div class="lg:col-span-6">
+          <div class="magic-card rounded-3xl p-6 sm:p-9 text-left">
+            <p class="text-xs uppercase tracking-[0.25em] text-sky-300 lumos-gold font-semibold mb-2">
+              Магия синего пламени • Именная гравировка
+            </p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold mb-4 text-antiqueGold lumos-gold">
+              Твоя личная статуэтка EMAN
+            </h3>
+            <p class="font-serif text-xl sm:text-2xl leading-relaxed opacity-90 mb-6">
+              Классический хрусталь с дубовым листом <strong>EMAN • 1995</strong> и чёрным мраморным постаментом
+              <strong>«Eman - Вместе Сильнее»</strong> — но теперь в образе легендарного <strong>Кубка Огня</strong>,
+              который выбирает только самых сильных мастеров.
+            </p>
+
+            <!-- Engraved Specifications -->
+            <ul class="space-y-3 mb-7 text-sm sm:text-base">
+              <li class="flex items-start gap-3">
+                <span class="text-amberCandle mt-0.5" aria-hidden="true">✦</span>
+                <span><strong>Хрустальная чаша:</strong> лазерная гравировка дубового листа <strong>EMAN 1995</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-amberCandle mt-0.5" aria-hidden="true">✦</span>
+                <span><strong>Именная надпись:</strong> <em>Лейла Ахмедова — Мастер Визуальной Магии</em></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-amberCandle mt-0.5" aria-hidden="true">✦</span>
+                <span><strong>Постамент:</strong> чёрный мрамор с золотыми прожилками и гравировкой <em>«Eman - Вместе Сильнее»</em></span>
+              </li>
+            </ul>
+
+            <!-- Interactive Awaken Goblet Button -->
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                id="awakenGobletBtn"
+                type="button"
+                class="w-full sm:w-auto px-7 py-4 rounded-full font-bold text-base text-white bg-gradient-to-r from-sky-700 via-blue-600 to-amber-500 shadow-[0_0_30px_rgba(56,189,248,0.45)] hover:shadow-[0_0_44px_rgba(245,158,11,0.65)] hover:scale-[1.03] active:scale-95 transition-all cursor-pointer"
+              >
+                🔥 Пробудить Кубок Огня
+              </button>
+            </div>
+
+            <!-- Charred Champion Parchment Slip (Unfurls on Click) -->
+            <div id="championSlipReveal" class="hidden mt-6">
+              <div class="champion-slip rounded-2xl p-5 sm:p-6 text-center">
+                <p class="text-[11px] uppercase tracking-[0.26em] text-gryffindor font-bold mb-1">
+                  🔥 Кубок Огня сделал свой выбор 🔥
+                </p>
+                <p class="font-display text-2xl sm:text-3xl font-black text-amber-950 tracking-wide mb-1">
+                  Лейла Ахмедова
+                </p>
+                <p class="font-serif italic text-lg sm:text-xl text-gryffindor font-semibold mb-2">
+                  Чемпион Визуальной Магии • Орден Мерлина I степени
+                </p>
+                <p class="text-xs uppercase tracking-[0.2em] text-amber-950/75 font-semibold">
+                  EMAN 1995 — Вместе Сильнее • 2026
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filigree Section Divider -->
+    <div class="filigree-divider px-6" aria-hidden="true">
+      <span class="filigree-line"></span>
       <span class="text-amberCandle text-base">✦ ❖ ✦</span>
       <span class="filigree-line"></span>
     </div>
 
     <!-- ========================================================= -->
-    <!-- 2. HALL OF LIVING PORTRAITS (LEYLA'S 3 REAL PHOTOS)       -->
+    <!-- 3. HALL OF LIVING PORTRAITS (LEYLA'S 3 REAL PHOTOS)       -->
     <!-- ========================================================= -->
     <section id="gallery" class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <div class="text-center mb-12">
@@ -871,7 +1091,7 @@
         <article class="lg:col-span-7 tilt-wrap flex">
           <div
             data-tilt-card
-            data-gallery-index="1"
+            data-gallery-index="2"
             role="button"
             tabindex="0"
             aria-label="Открыть портрет Лейлы в Распределяющей Шляпе"
@@ -955,7 +1175,7 @@
           <article class="tilt-wrap flex-1 flex">
             <div
               data-tilt-card
-              data-gallery-index="2"
+              data-gallery-index="3"
               role="button"
               tabindex="0"
               aria-label="Открыть портрет Лейлы — Сияние Вдохновения"
@@ -1004,7 +1224,7 @@
           <article class="tilt-wrap flex-1 flex">
             <div
               data-tilt-card
-              data-gallery-index="3"
+              data-gallery-index="4"
               role="button"
               tabindex="0"
               aria-label="Открыть чёрно-белый портрет Лейлы — Спецвыпуск Ежедневного Пророка"
@@ -1624,9 +1844,14 @@
     // ---------------------------------------------------------
     // 2. Fireworks Celebration Engine
     // ---------------------------------------------------------
-    function launchFirework(cx = fireworksCanvas.width / 2, cy = fireworksCanvas.height / 2, count = 135) {
+    function launchFirework(
+      cx = fireworksCanvas.width / 2,
+      cy = fireworksCanvas.height / 2,
+      count = 135,
+      customPalette = null
+    ) {
       if (prefersReducedMotion) return;
-      const palette = ['#ffefc7', '#f5d280', '#d4a353', '#e6b84c', '#961e26', '#631318'];
+      const palette = customPalette || ['#ffefc7', '#f5d280', '#d4a353', '#e6b84c', '#961e26', '#631318'];
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 8.4 + 1.8;
@@ -1712,7 +1937,7 @@
     });
 
     // ---------------------------------------------------------
-    // 4. Unified Luxury Gallery (Poster + 3 Real Portraits)
+    // 4. Unified Luxury Gallery (Poster + Goblet + 3 Portraits)
     // ---------------------------------------------------------
     const galleryItems = [
       {
@@ -1720,6 +1945,12 @@
         title: 'Орден Мерлина I степени',
         caption: 'Высшая награда • Мастер Визуальной Магии • EMAN 2026',
         alt: 'Орден Мерлина I степени для Лейлы Ахмедовой',
+      },
+      {
+        src: 'goblet-award.jpg',
+        title: 'Кубок Огня • Награда EMAN 1995',
+        caption: 'Хрустальная статуэтка EMAN с дубовым листом, гравировкой «Лейла Ахмедова — Мастер Визуальной Магии» и синим пламенем Кубка Огня',
+        alt: 'Именная хрустальная награда EMAN 1995 в стиле Кубка Огня для Лейлы Ахмедовой',
       },
       {
         src: 'leyla-hat.jpg',
@@ -1740,6 +1971,43 @@
         alt: 'Чёрно-белый портрет Лейлы Ахмедовой — спецвыпуск Ежедневного Пророка',
       },
     ];
+
+    // Interactive Goblet of Fire Ceremony
+    const awakenGobletBtn = document.getElementById('awakenGobletBtn');
+    const gobletStage = document.getElementById('gobletStage');
+    const gobletBadge = document.getElementById('gobletBadge');
+    const championSlipReveal = document.getElementById('championSlipReveal');
+
+    if (awakenGobletBtn && gobletStage && championSlipReveal) {
+      const blueFlamePalette = ['#e0f2fe', '#7dd3fc', '#38bdf8', '#2563eb', '#ffffff'];
+      const crimsonGoldPalette = ['#ffefc7', '#f5d280', '#f97316', '#ef4444', '#dc2626'];
+
+      awakenGobletBtn.addEventListener('click', (e) => {
+        const rect = gobletStage.getBoundingClientRect();
+        const flameX = rect.left + rect.width / 2;
+        const flameY = Math.max(90, rect.top + rect.height * 0.22);
+
+        // Stage 1: Intense Goblet Blue Fire eruption
+        launchFirework(flameX, flameY, 130, blueFlamePalette);
+        spawnSparks(e.clientX, e.clientY, 28);
+
+        // Stage 2: Flames turn crimson-gold and select the Champion
+        setTimeout(() => {
+          gobletStage.classList.add('champion-chosen');
+          if (gobletBadge) {
+            gobletBadge.textContent = '🔥 Чемпион избран • Лейла Ахмедова 🔥';
+            gobletBadge.style.backgroundColor = 'rgba(99, 19, 24, 0.94)';
+            gobletBadge.style.borderColor = 'rgba(245, 210, 128, 0.85)';
+            gobletBadge.style.color = '#ffefc7';
+          }
+          launchFirework(flameX, flameY, 165, crimsonGoldPalette);
+          launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.34, 120, crimsonGoldPalette);
+          championSlipReveal.classList.remove('hidden');
+          awakenGobletBtn.textContent = '🔥 Вспыхнуть пламенем ещё раз';
+          showFloatingLabel(flameX, flameY, 'Чемпион EMAN 2026! 🔥');
+        }, 420);
+      });
+    }
 
     const galleryDialog = document.getElementById('galleryDialog');
     const lightboxImg = document.getElementById('lightboxImg');
