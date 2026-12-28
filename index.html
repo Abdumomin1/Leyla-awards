@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лейла Ахмедова — Орден Мерлина I степени • EMAN 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            studyDark: '#0f0a07',
+            studyWarm: '#1c120d',
+            amberCandle: '#d4a353',
+            antiqueGold: '#f5d280',
+            goldDeep: '#8c6223',
+            gryffindor: '#5e1418',
+            gryffindorBright: '#8f1f25',
+            parchment: '#f5ebd1',
+            parchmentDeep: '#e5d3a7',
+          },
+          fontFamily: {
+            display: ['"Cinzel Decorative"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #0f0a07;
+      --bg-surface: #1c120d;
+      --text-main: #f6eedc;
+      --text-soft: #d2c1a0;
+      --card-bg: rgba(28, 18, 13, 0.86);
+      --border-gold: rgba(212, 163, 83, 0.45);
+      --gold-glow: rgba(212, 163, 83, 0.36);
+    }
+
+    body.lumos-mode {
+      --bg-main: #f5ebd1;
+      --bg-surface: #e8d8b0;
+      --text-main: #24160b;
+      --text-soft: #5c4328;
+      --card-bg: rgba(255, 250, 238, 0.92);
+      --border-gold: rgba(140, 98, 35, 0.52);
+      --gold-glow: rgba(212, 163, 83, 0.25);
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.65s ease, color 0.65s ease;
+      overflow-x: hidden;
+    }
+
+    /* Warm candlelit Hogwarts study backdrop */
+    .hogwarts-aura {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(212, 163, 83, 0.14), transparent 44%),
+        radial-gradient(circle at 82% 36%, rgba(94, 20, 24, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(245, 210, 128, 0.1), transparent 48%);
+    }
+
+    body.lumos-mode .hogwarts-aura {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(245, 210, 128, 0.28), transparent 48%),
+        radial-gradient(circle at 82% 36%, rgba(140, 98, 35, 0.14), transparent 48%);
+    }
+
+    /* Aged parchment texture */
+    .parchment-paper {
+      background-color: #f5ebd1;
+      background-image:
+        radial-gradient(rgba(120, 82, 32, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(120, 82, 32, 0.05) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255, 252, 242, 0.8) 0%, rgba(229, 211, 167, 0.65) 100%);
+      background-size: 26px 26px, 18px 18px, 100% 100%;
+      background-position: 0 0, 9px 9px, 0 0;
+      color: #26180c;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.52),
+        inset 0 0 46px rgba(139, 98, 43, 0.2);
+    }
+
+    /* Antique gold poster frame with 3D tilt & moving glare */
+    .poster-frame-wrap {
+      perspective: 1100px;
+    }
+
+    .poster-frame {
+      position: relative;
+      padding: 12px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #f5d280 0%, #8c6223 28%, #d4a353 56%, #593b10 82%, #f5d280 100%);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        0 0 46px var(--gold-glow);
+      transition: transform 0.2s ease-out, box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+    }
+
+    .poster-frame-inner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 244, 206, 0.65);
+      background: #140d09;
+    }
+
+    .poster-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 242, 195, 0.28) 0%,
+        rgba(245, 210, 128, 0.08) 32%,
+        transparent 68%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .poster-frame:hover .poster-glare {
+      opacity: 1;
+    }
+
+    /* Enchanted glass cards */
+    .magic-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(10px);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .magic-card:hover {
+      transform: translateY(-5px);
+      border-color: #f5d280;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(212, 163, 83, 0.3);
+    }
+
+    /* 3D Crimson Wax Seal */
+    .wax-seal {
+      background: radial-gradient(circle at 30% 26%, #c63038 0%, #7d151b 55%, #470a0d 100%);
+      box-shadow:
+        0 12px 28px rgba(71, 10, 13, 0.75),
+        inset 0 2px 6px rgba(255, 208, 208, 0.45),
+        inset 0 -5px 10px rgba(35, 3, 5, 0.85);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.08) rotate(-4deg);
+      box-shadow:
+        0 14px 34px rgba(143, 31, 37, 0.82),
+        0 0 26px rgba(245, 210, 128, 0.5),
+        inset 0 2px 6px rgba(255, 214, 214, 0.5);
+    }
+
+    .wax-seal.opened {
+      transform: scale(0.88) rotate(12deg);
+      opacity: 0.82;
+    }
+
+    /* Smooth letter unroll */
+    .letter-unroll {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+
+    .letter-unroll.open {
+      max-height: 1600px;
+      opacity: 1;
+    }
+
+    /* Project card expandable Ministry evaluation */
+    .ministry-eval {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s ease, opacity 0.45s ease, margin-top 0.45s ease;
+    }
+
+    .project-card.expanded .ministry-eval {
+      max-height: 240px;
+      opacity: 1;
+      margin-top: 1rem;
+    }
+
+    /* Golden Ticket Foil */
+    .golden-ticket {
+      background: linear-gradient(135deg, #fff6d4 0%, #f5d280 34%, #d4a353 68%, #faeaad 100%);
+      color: #241508;
+      box-shadow:
+        0 20px 50px rgba(212, 163, 83, 0.48),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Floating +100 sparks */
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -74px) scale(1.25); }
+    }
+
+    .floating-points {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-weight: 700;
+      color: #f5d280;
+      text-shadow: 0 0 16px rgba(212, 163, 83, 0.92);
+      animation: floatUpFade 1.15s ease-out forwards;
+    }
+
+    /* Mischief Managed shimmer overlay */
+    .mischief-overlay {
+      background: radial-gradient(circle at center, rgba(245, 235, 209, 0.97) 0%, rgba(229, 211, 167, 0.98) 100%);
+      color: #26180c;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lumos mode text refinements */
+    body.lumos-mode .lumos-title {
+      background: linear-gradient(90deg, #5e1418, #8c6223, #5e1418);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    body.lumos-mode .lumos-gold {
+      color: #7c541a !important;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0a07; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#8c6223, #d4a353);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen antialiased selection:bg-amberCandle/30 selection:text-antiqueGold">
+
+  <!-- Background Magical Embers & Wand Cursor Trail Canvas -->
+  <canvas id="magicCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Fireworks Celebration Canvas -->
+  <canvas id="fireworksCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- TOP MAGICAL TOOLBAR                                       -->
+  <!-- ========================================================= -->
+  <header
+    id="topBar"
+    class="sticky top-0 z-40 backdrop-blur-md border-b border-amberCandle/30 bg-studyDark/80 transition-colors duration-500"
+  >
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-lg sm:text-xl" aria-hidden="true">⚡</span>
+        <span class="font-display text-xs sm:text-sm md:text-base font-bold tracking-wider text-antiqueGold lumos-gold">
+          EMAN 2026
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="lumosBtn"
+          type="button"
+          class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-goldDeep via-amberCandle to-antiqueGold text-studyDark shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          ✨ Люмос
+        </button>
+        <button
+          id="mischiefBtn"
+          type="button"
+          class="px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-amberCandle/60 bg-gryffindor/85 text-antiqueGold hover:bg-gryffindorBright hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          🗺️ Шалость удалась!
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 hogwarts-aura">
+
+    <!-- ========================================================= -->
+    <!-- 1. HERO & CENTERPIECE FRAMED POSTER (poster.jpg)          -->
+    <!-- ========================================================= -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-20 text-center">
+      <!-- Order of Merlin Badge -->
+      <div class="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 rounded-full border border-amberCandle/50 bg-gryffindor/40 text-antiqueGold lumos-gold text-[11px] sm:text-xs tracking-[0.22em] uppercase mb-5">
+        <span>✦</span>
+        <span>ОРДЕН МЕРЛИНА I СТЕПЕНИ • EMAN 2026</span>
+        <span>✦</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-wide mb-3 bg-gradient-to-r from-antiqueGold via-amber-100 to-amberCandle bg-clip-text text-transparent lumos-title">
+        Лейла Ахмедова
+      </h1>
+
+      <p class="font-serif italic text-xl sm:text-3xl text-antiqueGold lumos-gold mb-9">
+        Мастер Визуальной Магии • Ведущий Дизайнер
+      </p>
+
+      <!-- Ornate 3D-Tilt Antique-Gold Poster Frame -->
+      <div class="poster-frame-wrap flex justify-center mb-8">
+        <div id="posterFrame" class="poster-frame w-full max-w-xl cursor-pointer">
+          <div class="poster-frame-inner">
+            <!-- Main Award Poster Image -->
+            <img
+              id="posterImg"
+              src="poster.jpg"
+              alt="Орден Мерлина для Лейлы Ахмедовой"
+              class="w-full h-auto block select-none"
+              onerror="handlePosterError()"
+            />
+
+            <!-- Subtle Moving Golden Light Glare -->
+            <div id="posterGlare" class="poster-glare"></div>
+
+            <!-- Zoom Hint Badge -->
+            <div
+              id="zoomHint"
+              class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-studyDark/80 border border-amberCandle/60 text-antiqueGold text-xs font-medium backdrop-blur-sm pointer-events-none"
+            >
+              🔍 Нажми, чтобы увеличить
+            </div>
+
+            <!-- Smart Parchment Fallback (only shown if poster.jpg is missing) -->
+            <div
+              id="posterFallback"
+              class="hidden parchment-paper p-8 sm:p-12 text-center flex flex-col items-center justify-center min-h-[420px]"
+            >
+              <div class="text-5xl mb-4">🖼️✨</div>
+              <p class="font-display text-xl sm:text-2xl font-bold text-gryffindor mb-2">
+                Здесь будет картина «Орден Мерлина»
+              </p>
+              <p class="font-serif text-lg sm:text-xl text-amber-950/85 max-w-md mb-6 leading-relaxed">
+                Положи сохранённую картину рядом с <code class="px-1.5 py-0.5 rounded bg-amber-950/10 text-sm">index.html</code>
+                под именем <strong>poster.jpg</strong> — или выбери её прямо сейчас для мгновенного предпросмотра:
+              </p>
+              <label
+                for="posterFileInput"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-studyDark bg-gradient-to-r from-goldDeep via-amberCandle to-antiqueGold shadow-lg hover:scale-105 transition-transform cursor-pointer"
+              >
+                📂 Загрузить картину poster.jpg для предпросмотра
+              </label>
+              <input id="posterFileInput" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base opacity-80 max-w-xl mx-auto">
+        Наведи курсор на раму, чтобы увидеть игру золотого света, или нажми на картину, чтобы рассмотреть каждую деталь на весь экран.
+      </p>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. INTERACTIVE HOUSE POINTS COUNTER (ГРИФФИНДОР)          -->
+    <!-- ========================================================= -->
+    <section class="reveal max-w-4xl mx-auto px-4 sm:px-6 py-12">
+      <div class="magic-card rounded-3xl p-6 sm:p-10 text-center">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-amberCandle mb-2">
+          Кубок Хогвартса • Факультет Гриффиндор
+        </p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold mb-6">
+          Очки факультета за шедевры дизайна
+        </h2>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-5">
+          <div class="px-8 py-4 rounded-2xl bg-gryffindor/45 border border-amberCandle/50 shadow-inner">
+            <span id="pointsValue" class="font-display text-5xl sm:text-6xl font-bold text-antiqueGold lumos-gold">
+              1000
+            </span>
+            <span class="block text-xs uppercase tracking-widest opacity-80 mt-1">очков Гриффиндора</span>
+          </div>
+
+          <button
+            id="addPointsBtn"
+            type="button"
+            class="px-7 py-4 rounded-full font-bold text-base sm:text-lg text-studyDark bg-gradient-to-r from-goldDeep via-amberCandle to-antiqueGold shadow-[0_0_28px_rgba(212,163,83,0.45)] hover:shadow-[0_0_40px_rgba(245,210,128,0.75)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          >
+            ✨ Начислить +100 очков за талант
+          </button>
+        </div>
+
+        <p
+          id="complimentBox"
+          class="font-serif italic text-xl sm:text-2xl text-antiqueGold lumos-gold min-h-[2rem] transition-opacity duration-300"
+        >
+          «+1000 очков Лейле за шедевры дизайна!»
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. INTERACTIVE WAX-SEAL LETTER (СВИТОК ПРИЗНАТЕЛЬНОСТИ)   -->
+    <!-- ========================================================= -->
+    <section class="reveal max-w-4xl mx-auto px-4 sm:px-6 py-14">
+      <div class="text-center mb-9">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-amberCandle mb-2">Совиная почта • EMAN</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold">Свиток Признательности</h2>
+      </div>
+
+      <div class="parchment-paper rounded-2xl p-6 sm:p-10 md:p-12 border-2 border-goldDeep/60 relative overflow-hidden">
+        <!-- Decorative Corner Flourishes -->
+        <div class="absolute top-3 left-3 text-goldDeep/60 text-xl select-none">❦</div>
+        <div class="absolute top-3 right-3 text-goldDeep/60 text-xl select-none">❦</div>
+        <div class="absolute bottom-3 left-3 text-goldDeep/60 text-xl select-none">❦</div>
+        <div class="absolute bottom-3 right-3 text-goldDeep/60 text-xl select-none">❦</div>
+
+        <div class="text-center">
+          <p class="font-serif italic text-xl sm:text-2xl text-amber-950/90 mb-1">
+            Кому: Лейле Ахмедовой — Мастеру Визуальной Магии
+          </p>
+          <p class="text-xs uppercase tracking-widest text-amber-900/65 mb-6">
+            Нажми на сургучную печать «Л», чтобы развернуть свиток
+          </p>
+
+          <button
+            id="waxSealBtn"
+            type="button"
+            aria-expanded="false"
+            class="wax-seal w-24 h-24 rounded-full mx-auto flex flex-col items-center justify-center text-antiqueGold border-2 border-amberCandle/60 cursor-pointer select-none"
+          >
+            <span class="font-display text-4xl font-bold leading-none">Л</span>
+            <span class="text-[9px] tracking-[0.22em] uppercase mt-1 opacity-90">EMAN</span>
+          </button>
+
+          <p id="sealHint" class="text-xs text-gryffindor font-semibold mt-3 animate-pulse">
+            Нажми на печать ✨
+          </p>
+        </div>
+
+        <!-- Unrolling Letter -->
+        <div id="letterBody" class="letter-unroll mt-8 pt-8 border-t border-amber-900/20">
+          <div class="font-serif text-xl sm:text-2xl leading-relaxed text-amber-950 space-y-5">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-gryffindor">
+              Дорогая Лейла!
+            </p>
+            <p>
+              Хочу искренне поблагодарить тебя за всё, что ты создала в этом году. Каждый твой проект —
+              от подложки <strong>STAVIA</strong> и нового бренда <strong>MELODIA</strong> до проектного отдела
+              <strong>MaffLine</strong>, карточек <strong>KRONOFLOOR</strong> и нового каталога — задаёт
+              настоящую планку качества и стиля.
+            </p>
+            <blockquote class="p-5 sm:p-6 rounded-xl bg-amber-950/10 border-l-4 border-gryffindor italic font-serif text-xl sm:text-2xl text-amber-950">
+              «Лейла, я очень ценю всё, что ты сделала, и искренне рад и горд работать в одной команде
+              с таким сильным, талантливым и настоящим профессионалом своего дела!»
+            </blockquote>
+            <p class="text-right pt-2 font-serif italic text-lg sm:text-xl text-gryffindor font-semibold">
+              Твой коллега • EMAN • Вместе Сильнее 🦉✨
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. MAGICAL PROJECTS 2026 SHOWCASE                         -->
+    <!-- ========================================================= -->
+    <section class="reveal max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="text-center mb-12">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-amberCandle mb-2">Хроника достижений</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold mb-3">Магические Проекты 2026</h2>
+        <p class="text-sm sm:text-base opacity-80 max-w-2xl mx-auto">
+          Нажми на любую карточку, чтобы открыть вердикт Министерства Магии.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project 1: STAVIA -->
+        <button
+          type="button"
+          class="project-card parchment-paper text-left rounded-2xl p-6 sm:p-8 border-2 border-goldDeep/55 hover:border-gryffindor transition-all cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-gryffindor text-antiqueGold text-xs font-semibold tracking-wider uppercase">
+              Упаковка • 8 вариаций
+            </span>
+            <span class="text-2xl">🪄</span>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-950 mb-2">STAVIA</h3>
+          <p class="font-serif text-lg sm:text-xl text-amber-950/90 leading-relaxed">
+            Профессиональная подложка-гармошка (2 мм / 3 мм / 1,8 мм, перфорированная и с пароизоляцией —
+            все 8 вариаций упаковки).
+          </p>
+          <p class="text-xs uppercase tracking-widest text-gryffindor font-semibold mt-4">
+            Нажми для оценки Министерства Магии ▾
+          </p>
+
+          <div class="ministry-eval">
+            <div class="p-4 rounded-xl bg-gryffindor/10 border border-gryffindor/40">
+              <p class="font-display text-sm sm:text-base font-bold text-gryffindor mb-1">
+                ✦ Оценка Министерства Магии: Превосходно (П)
+              </p>
+              <p class="font-serif italic text-base sm:text-lg text-amber-950">
+                Безупречная структура, читаемая инфографика и единый фирменный стиль во всей линейке!
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Project 2: MELODIA -->
+        <button
+          type="button"
+          class="project-card parchment-paper text-left rounded-2xl p-6 sm:p-8 border-2 border-goldDeep/55 hover:border-gryffindor transition-all cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-gryffindor text-antiqueGold text-xs font-semibold tracking-wider uppercase">
+              Брендинг • Ламинат
+            </span>
+            <span class="text-2xl">🎵</span>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-950 mb-2">MELODIA</h3>
+          <p class="font-serif text-lg sm:text-xl text-amber-950/90 leading-relaxed">
+            Новый бренд ламината, утончённый логотип, фирменный стиль и брендбук — музыка в интерьере.
+          </p>
+          <p class="text-xs uppercase tracking-widest text-gryffindor font-semibold mt-4">
+            Нажми для оценки Министерства Магии ▾
+          </p>
+
+          <div class="ministry-eval">
+            <div class="p-4 rounded-xl bg-gryffindor/10 border border-gryffindor/40">
+              <p class="font-display text-sm sm:text-base font-bold text-gryffindor mb-1">
+                ✦ Оценка Министерства Магии: Превосходно (П)
+              </p>
+              <p class="font-serif italic text-base sm:text-lg text-amber-950">
+                Тонкий вкус, благородная палитра и по-настоящему запоминающаяся айдентика!
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Project 3: MAFFLINE & MAFF 2026 -->
+        <button
+          type="button"
+          class="project-card parchment-paper text-left rounded-2xl p-6 sm:p-8 border-2 border-goldDeep/55 hover:border-gryffindor transition-all cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-gryffindor text-antiqueGold text-xs font-semibold tracking-wider uppercase">
+              Проектный отдел &amp; КП
+            </span>
+            <span class="text-2xl">🏛️</span>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-950 mb-2">MAFFLINE &amp; MAFF 2026</h3>
+          <p class="font-serif text-lg sm:text-xl text-amber-950/90 leading-relaxed">
+            Новый проектный отдел, коммерческие предложения MAFF 2026 и современная архитектурная айдентика.
+          </p>
+          <p class="text-xs uppercase tracking-widest text-gryffindor font-semibold mt-4">
+            Нажми для оценки Министерства Магии ▾
+          </p>
+
+          <div class="ministry-eval">
+            <div class="p-4 rounded-xl bg-gryffindor/10 border border-gryffindor/40">
+              <p class="font-display text-sm sm:text-base font-bold text-gryffindor mb-1">
+                ✦ Оценка Министерства Магии: Превосходно (П)
+              </p>
+              <p class="font-serif italic text-base sm:text-lg text-amber-950">
+                Деловая эстетика высшего уровня — такие презентации вызывают доверие с первой страницы!
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Project 4: KRONOFLOOR & КАТАЛОГ -->
+        <button
+          type="button"
+          class="project-card parchment-paper text-left rounded-2xl p-6 sm:p-8 border-2 border-goldDeep/55 hover:border-gryffindor transition-all cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-gryffindor text-antiqueGold text-xs font-semibold tracking-wider uppercase">
+              Каталог &amp; Полиграфия
+            </span>
+            <span class="text-2xl">📖</span>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-950 mb-2">KRONOFLOOR &amp; КАТАЛОГ</h3>
+          <p class="font-serif text-lg sm:text-xl text-amber-950/90 leading-relaxed">
+            Новый каталог 2026, упаковка и карточки Maca Oak New и вся фирменная полиграфия года.
+          </p>
+          <p class="text-xs uppercase tracking-widest text-gryffindor font-semibold mt-4">
+            Нажми для оценки Министерства Магии ▾
+          </p>
+
+          <div class="ministry-eval">
+            <div class="p-4 rounded-xl bg-gryffindor/10 border border-gryffindor/40">
+              <p class="font-display text-sm sm:text-base font-bold text-gryffindor mb-1">
+                ✦ Оценка Министерства Магии: Превосходно (П)
+              </p>
+              <p class="font-serif italic text-base sm:text-lg text-amber-950">
+                Аккуратность в каждом миллиметре — каталог, который хочется листать снова и снова!
+              </p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. GRAND FINALE — «ЗОЛОТОЙ БИЛЕТ ПРИЗНАТЕЛЬНОСТИ»         -->
+    <!-- ========================================================= -->
+    <section class="reveal max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-24 text-center">
+      <div class="magic-card rounded-3xl p-7 sm:p-12">
+        <div class="text-4xl mb-3">🏆✨🦉</div>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-amberCandle mb-2">Торжественное вручение</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">
+          Золотой Билет Признательности
+        </h2>
+        <p class="text-sm sm:text-base opacity-85 max-w-xl mx-auto mb-8 leading-relaxed">
+          Нажми на кнопку ниже, чтобы принять свою награду, запустить праздничный салют Хогвартса и открыть именной билет.
+        </p>
+
+        <button
+          id="acceptAwardBtn"
+          type="button"
+          class="px-9 py-4 rounded-full font-bold text-lg text-studyDark bg-gradient-to-r from-goldDeep via-amberCandle to-antiqueGold shadow-[0_0_34px_rgba(212,163,83,0.55)] hover:shadow-[0_0_52px_rgba(245,210,128,0.85)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          🏆 Принять награду
+        </button>
+
+        <!-- Revealed Ornate Golden Ticket -->
+        <div id="goldenTicketReveal" class="hidden mt-8">
+          <div class="golden-ticket rounded-2xl p-5 sm:p-7 border-2 border-amber-900/45 text-center">
+            <div class="border-2 border-dashed border-amber-950/50 rounded-xl p-5 sm:p-6">
+              <p class="text-[11px] uppercase tracking-[0.26em] font-semibold text-amber-950/75 mb-1">
+                ✦ Платформа 9¾ • Бессрочный VIP-пропуск ✦
+              </p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-950 mb-2">
+                Золотой Билет
+              </h3>
+              <p class="font-serif italic text-xl sm:text-2xl font-semibold text-gryffindor mb-3">
+                Золотой Билет на Сливочное пиво или любой кофе с десертом — за счёт коллеги, в любой день!
+              </p>
+              <div class="w-20 h-px bg-amber-950/40 mx-auto my-3"></div>
+              <p class="text-xs sm:text-sm font-semibold text-amber-950">
+                Владелец: Лейла Ахмедова • Мастер Визуальной Магии • EMAN 2026 ☕🧁✨
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center pb-10 px-4 text-xs opacity-65">
+      EMAN • Вместе Сильнее · Орден Мерлина I степени для Лейлы Ахмедовой · 2026 🦉✨
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FULL-SCREEN POSTER LIGHTBOX MODAL                         -->
+  <!-- ========================================================= -->
+  <div
+    id="lightboxModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md"
+  >
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        class="self-end mb-3 px-4 py-2 rounded-full bg-studyWarm border border-amberCandle/60 text-antiqueGold text-xs sm:text-sm font-semibold hover:bg-amberCandle hover:text-studyDark transition-colors cursor-pointer"
+      >
+        ✕ Закрыть
+      </button>
+      <div class="p-2 rounded-2xl bg-gradient-to-br from-antiqueGold via-goldDeep to-amberCandle shadow-2xl max-h-[85vh] overflow-auto">
+        <img
+          id="lightboxImg"
+          src="poster.jpg"
+          alt="Орден Мерлина для Лейлы Ахмедовой"
+          class="max-h-[80vh] w-auto rounded-xl block mx-auto"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- «ШАЛОСТЬ УДАЛАСЬ!» EASTER-EGG OVERLAY                     -->
+  <!-- ========================================================= -->
+  <div
+    id="mischiefOverlay"
+    class="mischief-overlay fixed inset-0 z-50 flex items-center justify-center p-6 opacity-0 invisible"
+  >
+    <div class="max-w-xl w-full text-center p-8 sm:p-12 rounded-3xl border-4 border-double border-goldDeep/70 shadow-2xl">
+      <p class="text-xs uppercase tracking-[0.3em] text-gryffindor font-semibold mb-3">
+        ✦ Карта Мародёров • EMAN ✦
+      </p>
+      <h3 class="font-display text-2xl sm:text-4xl font-bold text-amber-950 mb-4">
+        Шалость удалась!
+      </h3>
+      <p class="font-serif italic text-2xl sm:text-3xl text-gryffindor font-semibold leading-snug mb-8">
+        «Торжественно клянусь, что дизайн Лейлы — чистая магия!»
+      </p>
+      <button
+        id="closeMischiefBtn"
+        type="button"
+        class="px-7 py-3 rounded-full font-semibold text-antiqueGold bg-gryffindor hover:bg-gryffindorBright hover:scale-105 transition-all cursor-pointer shadow-lg"
+      >
+        Вернуться к награде ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE JAVASCRIPT                                    -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. Magical Embers & Wand-Sparkle Cursor Trail Canvas
+    // ---------------------------------------------------------
+    const magicCanvas = document.getElementById('magicCanvas');
+    const mCtx = magicCanvas.getContext('2d');
+    const fireworksCanvas = document.getElementById('fireworksCanvas');
+    const fCtx = fireworksCanvas.getContext('2d');
+
+    let embers = [];
+    let trail = [];
+    let fireworks = [];
+
+    function resizeCanvases() {
+      magicCanvas.width = window.innerWidth;
+      magicCanvas.height = window.innerHeight;
+      fireworksCanvas.width = window.innerWidth;
+      fireworksCanvas.height = window.innerHeight;
+    }
+
+    function initEmbers() {
+      embers = [];
+      const count = Math.min(80, Math.floor(window.innerWidth / 15));
+      for (let i = 0; i < count; i++) {
+        embers.push({
+          x: Math.random() * magicCanvas.width,
+          y: Math.random() * magicCanvas.height,
+          r: Math.random() * 2.1 + 0.6,
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: -Math.random() * 0.34 - 0.08,
+          alpha: Math.random() * 0.55 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function spawnSparks(x, y, count = 18) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 2.8 + 0.6;
+        trail.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: Math.random() * 2.4 + 0.8,
+          life: 1,
+          decay: Math.random() * 0.024 + 0.018,
+        });
+      }
+    }
+
+    function addCursorTrail(x, y) {
+      if (Math.random() > 0.36) {
+        trail.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: (Math.random() - 0.5) * 0.7 - 0.25,
+          r: Math.random() * 2 + 0.7,
+          life: 1,
+          decay: 0.032,
+        });
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => addCursorTrail(e.clientX, e.clientY));
+    window.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches[0]) addCursorTrail(e.touches[0].clientX, e.touches[0].clientY);
+      },
+      { passive: true }
+    );
+
+    function animateMagic() {
+      mCtx.clearRect(0, 0, magicCanvas.width, magicCanvas.height);
+
+      for (const e of embers) {
+        e.x += e.vx;
+        e.y += e.vy;
+        e.phase += 0.025;
+        if (e.y < -10) e.y = magicCanvas.height + 10;
+        if (e.x < -10) e.x = magicCanvas.width + 10;
+        if (e.x > magicCanvas.width + 10) e.x = -10;
+
+        const twinkle = e.alpha * (0.62 + 0.38 * Math.sin(e.phase));
+        mCtx.beginPath();
+        mCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        mCtx.fillStyle = `rgba(245, 210, 128, ${twinkle})`;
+        mCtx.fill();
+      }
+
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const t = trail[i];
+        t.x += t.vx;
+        t.y += t.vy;
+        t.life -= t.decay;
+        if (t.life <= 0) {
+          trail.splice(i, 1);
+          continue;
+        }
+        mCtx.beginPath();
+        mCtx.arc(t.x, t.y, t.r * t.life, 0, Math.PI * 2);
+        mCtx.fillStyle = `rgba(245, 210, 128, ${t.life * 0.88})`;
+        mCtx.fill();
+      }
+
+      requestAnimationFrame(animateMagic);
+    }
+
+    // ---------------------------------------------------------
+    // 2. Fireworks Celebration Engine
+    // ---------------------------------------------------------
+    function launchFirework(cx = fireworksCanvas.width / 2, cy = fireworksCanvas.height / 2, count = 130) {
+      const palette = ['#f5d280', '#d4a353', '#fff7d6', '#e6b84c', '#8f1f25', '#5e1418'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 8.2 + 1.8;
+        fireworks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: Math.random() * 4.8 + 2,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          life: 1,
+          decay: Math.random() * 0.012 + 0.006,
+          gravity: 0.095,
+        });
+      }
+    }
+
+    function animateFireworks() {
+      fCtx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const p = fireworks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          fireworks.splice(i, 1);
+          continue;
+        }
+        fCtx.save();
+        fCtx.globalAlpha = p.life;
+        fCtx.fillStyle = p.color;
+        fCtx.beginPath();
+        fCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fCtx.fill();
+        fCtx.restore();
+      }
+      requestAnimationFrame(animateFireworks);
+    }
+
+    // ---------------------------------------------------------
+    // 3. Top Toolbar: Lumos/Nox & Mischief Managed
+    // ---------------------------------------------------------
+    const lumosBtn = document.getElementById('lumosBtn');
+    const topBar = document.getElementById('topBar');
+
+    lumosBtn.addEventListener('click', (e) => {
+      const isLumos = document.body.classList.toggle('lumos-mode');
+      lumosBtn.textContent = isLumos ? '🌙 Нокс' : '✨ Люмос';
+      topBar.classList.toggle('bg-studyDark/80', !isLumos);
+      topBar.classList.toggle('bg-parchment/85', isLumos);
+      spawnSparks(e.clientX, e.clientY, 18);
+    });
+
+    const mischiefBtn = document.getElementById('mischiefBtn');
+    const mischiefOverlay = document.getElementById('mischiefOverlay');
+    const closeMischiefBtn = document.getElementById('closeMischiefBtn');
+
+    mischiefBtn.addEventListener('click', (e) => {
+      spawnSparks(e.clientX, e.clientY, 26);
+      mischiefOverlay.classList.remove('opacity-0', 'invisible');
+    });
+
+    closeMischiefBtn.addEventListener('click', () => {
+      mischiefOverlay.classList.add('opacity-0', 'invisible');
+    });
+
+    // ---------------------------------------------------------
+    // 4. Poster 3D Tilt, Glare, Lightbox & Fallback File Picker
+    // ---------------------------------------------------------
+    const posterFrame = document.getElementById('posterFrame');
+    const posterImg = document.getElementById('posterImg');
+    const posterGlare = document.getElementById('posterGlare');
+    const posterFallback = document.getElementById('posterFallback');
+    const zoomHint = document.getElementById('zoomHint');
+    const posterFileInput = document.getElementById('posterFileInput');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+    let posterLoaded = true;
+
+    function handlePosterError() {
+      posterLoaded = false;
+      posterImg.classList.add('hidden');
+      zoomHint.classList.add('hidden');
+      posterFallback.classList.remove('hidden');
+    }
+
+    posterFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      posterImg.src = objectUrl;
+      lightboxImg.src = objectUrl;
+      posterImg.classList.remove('hidden');
+      zoomHint.classList.remove('hidden');
+      posterFallback.classList.add('hidden');
+      posterLoaded = true;
+      launchFirework(window.innerWidth / 2, window.innerHeight * 0.4, 80);
+    });
+
+    posterFrame.addEventListener('mousemove', (e) => {
+      const rect = posterFrame.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      const relY = (e.clientY - rect.top) / rect.height;
+      const rotateY = (relX - 0.5) * 14;
+      const rotateX = -(relY - 0.5) * 14;
+      posterFrame.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(1.015)`;
+      posterGlare.style.setProperty('--glare-x', `${relX * 100}%`);
+      posterGlare.style.setProperty('--glare-y', `${relY * 100}%`);
+    });
+
+    posterFrame.addEventListener('mouseleave', () => {
+      posterFrame.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+    });
+
+    posterFrame.addEventListener('click', (e) => {
+      if (!posterLoaded || e.target.closest('label') || e.target.closest('input')) return;
+      lightboxImg.src = posterImg.src;
+      lightboxModal.classList.remove('hidden');
+    });
+
+    closeLightboxBtn.addEventListener('click', () => lightboxModal.classList.add('hidden'));
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.add('hidden');
+    });
+
+    // ---------------------------------------------------------
+    // 5. Interactive House Points Counter (+100 & Compliments)
+    // ---------------------------------------------------------
+    const pointsValue = document.getElementById('pointsValue');
+    const addPointsBtn = document.getElementById('addPointsBtn');
+    const complimentBox = document.getElementById('complimentBox');
+
+    let housePoints = 1000;
+    const compliments = [
+      '«Идеальная сетка и безупречный вкус!»',
+      '«Магия композиции в каждом пикселе!»',
+      '«Профессионал высшего уровня!»',
+      '«Дамблдор стоя аплодирует такому дизайну!»',
+      '«Стиль, который вдохновляет всю команду EMAN!»',
+      '«Чистое визуальное волшебство!»',
+    ];
+    let complimentIdx = 0;
+
+    addPointsBtn.addEventListener('click', (e) => {
+      housePoints += 100;
+      pointsValue.textContent = housePoints;
+      complimentBox.textContent = compliments[complimentIdx % compliments.length];
+      complimentIdx++;
+
+      spawnSparks(e.clientX, e.clientY, 22);
+
+      const floatEl = document.createElement('span');
+      floatEl.className = 'floating-points text-2xl sm:text-3xl';
+      floatEl.textContent = '+100 ✨';
+      floatEl.style.left = `${e.clientX}px`;
+      floatEl.style.top = `${e.clientY - 12}px`;
+      document.body.appendChild(floatEl);
+      setTimeout(() => floatEl.remove(), 1150);
+    });
+
+    // ---------------------------------------------------------
+    // 6. Wax-Seal Letter Unroll
+    // ---------------------------------------------------------
+    const waxSealBtn = document.getElementById('waxSealBtn');
+    const letterBody = document.getElementById('letterBody');
+    const sealHint = document.getElementById('sealHint');
+
+    waxSealBtn.addEventListener('click', (e) => {
+      const isOpen = letterBody.classList.toggle('open');
+      waxSealBtn.classList.toggle('opened', isOpen);
+      waxSealBtn.setAttribute('aria-expanded', String(isOpen));
+      sealHint.textContent = isOpen ? 'Свиток развёрнут 🦉' : 'Нажми на печать ✨';
+      sealHint.classList.toggle('animate-pulse', !isOpen);
+      spawnSparks(e.clientX, e.clientY, 24);
+    });
+
+    // ---------------------------------------------------------
+    // 7. Interactive Project Cards (Ministry of Magic Rating)
+    // ---------------------------------------------------------
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        card.classList.toggle('expanded');
+        spawnSparks(e.clientX, e.clientY, 18);
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 8. Grand Finale — Golden Ticket & Fireworks
+    // ---------------------------------------------------------
+    const acceptAwardBtn = document.getElementById('acceptAwardBtn');
+    const goldenTicketReveal = document.getElementById('goldenTicketReveal');
+
+    acceptAwardBtn.addEventListener('click', () => {
+      launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.45, 160);
+      setTimeout(() => launchFirework(window.innerWidth * 0.25, window.innerHeight * 0.35, 110), 320);
+      setTimeout(() => launchFirework(window.innerWidth * 0.75, window.innerHeight * 0.35, 110), 620);
+      setTimeout(() => launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.28, 130), 940);
+      goldenTicketReveal.classList.remove('hidden');
+      acceptAwardBtn.textContent = '🏆 Награда принята! ✨';
+    });
+
+    // ---------------------------------------------------------
+    // 9. Scroll-Reveal Observer
+    // ---------------------------------------------------------
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // ---------------------------------------------------------
+    // Initialize on Window Load
+    // ---------------------------------------------------------
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      initEmbers();
+    });
+
+    window.onload = function () {
+      resizeCanvases();
+      initEmbers();
+      animateMagic();
+      animateFireworks();
+    };
+  </script>
+</body>
+</html>
